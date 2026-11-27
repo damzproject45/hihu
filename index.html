@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Zyrx Floating App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Struktur Dasar Tiap Halaman */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    /* Halaman 1: Welcome / Splash */
+    #page-welcome {
+      background-color: #0f172a;
+      z-index: 30;
+    }
+
+    .welcome-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Halaman 2: Tombol Mulai */
+    #page-start {
+      background-color: #0f172a;
+      z-index: 20;
+    }
+
+    .btn-mulai {
+      padding: 16px 48px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0f172a;
+      background-color: #38bdf8;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-mulai:active {
+      transform: scale(0.94);
+      background-color: #0ea5e9;
+    }
+
+    /* Halaman 3: Hihu & Musik Nonstop */
+    #page-main {
+      background-color: #0f172a;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN 1: Teks Pembuka Otomatis -->
+  <section id="page-welcome" class="screen active">
+    <div class="welcome-text">Selamat datang di<br>Zyrx Floating App</div>
+    <div class="spinner"></div>
+  </section>
+
+  <!-- HALAMAN 2: Tombol Mulai -->
+  <section id="page-start" class="screen">
+    <button id="btn-mulai" class="btn-mulai">Mulai</button>
+  </section>
+
+  <!-- HALAMAN 3: Teks Hihu Saja (Tanpa Tombol Jeda) -->
+  <section id="page-main" class="screen">
+    <h1>hihu</h1>
+  </section>
+
+  <!-- Elemen Audio dari Link URL (Loop terus-menerus) -->
+  <audio id="bg-music" loop preload="auto">
+    <!-- GANTI LINK DI BAWAH INI DENGAN LINK DIRECT FILE .MP3 ANDA -->
+    <source src="https://files.catbox.moe/1deca4.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const pageWelcome = document.getElementById('page-welcome');
+    const pageStart = document.getElementById('page-start');
+    const pageMain = document.getElementById('page-main');
+    const btnMulai = document.getElementById('btn-mulai');
+    const music = document.getElementById('bg-music');
+
+    // 1. Otomatis pindah dari Halaman 1 ke Halaman 2 setelah 2.5 detik
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        pageWelcome.classList.remove('active');
+        pageStart.classList.add('active');
+      }, 2500);
+    });
+
+    // 2. Saat tombol "Mulai" ditekan -> pindah ke Halaman 3 & musik menyala terus
+    btnMulai.addEventListener('click', () => {
+      pageStart.classList.remove('active');
+      pageMain.classList.add('active');
+      music.play();
+    });
+
+    // Penjaga agar musik tetap berputar jika sempat terjeda oleh sistem
+    music.addEventListener('pause', () => {
+      if (pageMain.classList.contains('active')) {
+        music.play();
+      }
+    });
+  </script>
+
+</body>
+</html>
